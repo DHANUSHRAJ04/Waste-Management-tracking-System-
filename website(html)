@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waste Management Tracking System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <!-- Header with background image -->
+        <div class="header-bg">
+          <h1>Waste Management Tracking System</h1>
+          <p>Single Location Monitoring</p>
+        </div>
+      </header>
+      
+
+<button onclick="connectArduino()" class="connect-btn">Connect Arduino</button>
+
+<main class="container">
+  <div class="card">
+    <h2>Dustbin Status</h2>
+    <p><strong>Location:</strong> College Campus – Block A</p>
+    <div class="reading">
+      <span id="level">--</span>% Filled
+    </div>
+    <p id="status" class="status">Waiting for data...</p>
+    <p id="alert" class="alert"></p>
+  </div>
+</main>
+
+<footer>
+  © 2026 Waste Management Tracking System
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
