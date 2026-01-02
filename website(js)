@@ -1,0 +1,64 @@
+let port;
+let reader;
+
+/* =========================
+   CONNECT TO ARDUINO
+========================= */
+async function connectArduino() {
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 9600 });
+
+    const decoder = new TextDecoderStream();
+    port.readable.pipeTo(decoder.writable);
+
+    reader = decoder.readable.getReader();
+    readSerialData();
+  } catch (err) {
+    alert("Failed to connect Arduino");
+  }
+}
+
+/* =========================
+   READ SERIAL DATA
+========================= */
+async function readSerialData() {
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+
+    const distance = parseInt(value.trim());
+    if (!isNaN(distance)) {
+      updateUI(distance);
+    }
+  }
+}
+
+/* =========================
+   UPDATE WEBSITE UI
+========================= */
+function updateUI(distance) {
+  // Convert distance to fill percentage (example logic)
+  let fillLevel = Math.max(0, Math.min(100, 100 - distance));
+
+  document.getElementById("level").innerText = fillLevel;
+
+  const status = document.getElementById("status");
+  const alertMsg = document.getElementById("alert");
+
+  if (fillLevel < 50) {
+    status.innerText = "Status: Bin is partially filled";
+    status.style.color = "green";
+    alertMsg.innerText = "";
+  }
+  else if (fillLevel < 80) {
+    status.innerText = "Status: Bin is almost full";
+    status.style.color = "orange";
+    alertMsg.innerText = "";
+  }
+  else {
+    status.innerText = "Status: Bin is FULL";
+    status.style.color = "red";
+    alertMsg.innerText = "⚠ ALERT: Clean the area immediately";
+  }
+}
